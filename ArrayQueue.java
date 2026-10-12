@@ -1,28 +1,67 @@
 public class ArrayQueue {
 
-    // TODO: Declare the required instance variables.
+    // Instance variables
+    private int[] queue;
+    private int front;
+    private int rear;
+    private int size;
 
     public ArrayQueue() {
-        // TODO: Initialize the queue.
+        queue = new int[20];
+        front = 0;
+        rear = -1;
+        size = 0;
     }
 
     public void enqueue(int value) {
-        // TODO: Add a value to the back of the queue.
+
+        if (size < queue.length) {
+            rear++;
+            queue[rear] = value;
+            size++;
+        }
+
+        System.out.println("Enqueued: " + value);
+        System.out.println("Queue: " + this);
     }
 
     public int dequeue() {
-        // TODO: Remove and return the value at the front.
-        return 0;
+
+        if (isEmpty()) {
+            System.out.println("Queue is empty.");
+            return -1;
+        }
+
+        int removed = queue[front];
+        front++;
+        size--;
+
+        System.out.println("Dequeued: " + removed);
+        System.out.println("Queue: " + this);
+
+        return removed;
     }
 
     public boolean isEmpty() {
-        // TODO: Return whether the queue is empty.
-        return true;
+        return size == 0;
     }
 
     @Override
     public String toString() {
-        // TODO: Return the current queue contents.
-        return "";
+
+        String result = "[";
+
+        for (int i = front; i <= rear; i++) {
+
+            result += queue[i];
+
+            if (i < rear) {
+                result += ", ";
+            }
+        }
+
+        result += "]";
+
+        return result;
     }
 }
