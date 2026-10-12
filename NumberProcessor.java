@@ -6,42 +6,87 @@ import java.util.Scanner;
 
 public class NumberProcessor {
 
-    // TODO: Declare the required instance variables.
+    // Instance variables
+    private int[] numbers;
+    private int count;
 
     public NumberProcessor() {
-        // TODO: Initialize the instance variables.
+        numbers = new int[20];
+        count = 0;
     }
 
     public void readNumbers(String filename) {
-        // TODO: Read and validate 20 integers from the file.
+
+        try {
+            Scanner input = new Scanner(new File(filename));
+
+            while (input.hasNext() && count < 20) {
+
+                if (input.hasNextInt()) {
+
+                    int num = input.nextInt();
+
+                    if (num == 0 || num < -100 || num > 100) {
+                        System.out.println("Invalid number skipped: " + num);
+                    } else {
+                        numbers[count] = num;
+                        count++;
+                    }
+
+                } else {
+
+                    String invalidToken = input.next();
+                    System.out.println("Invalid token skipped: "
+                            + invalidToken);
+                }
+            }
+
+            input.close();
+
+        } catch (FileNotFoundException e) {
+            System.out.println("File not found: " + filename);
+        }
     }
 
     public int[] getNumbers() {
-        // TODO: Return the numbers.
-        return null;
+        return numbers;
     }
 
     public void setNumbers(int[] numbers) {
-        // TODO: Set the numbers.
+        this.numbers = numbers;
     }
 
     public int[] getSortedNumbers() {
-        // TODO: Return the numbers in ascending order.
-        return null;
+
+        int[] sortedNumbers = Arrays.copyOf(numbers, numbers.length);
+
+        Arrays.sort(sortedNumbers);
+
+        return sortedNumbers;
     }
 
     public BigInteger getProduct() {
-        // TODO: Calculate the product.
-        return BigInteger.ZERO;
+
+        BigInteger product = BigInteger.ONE;
+
+        for (int num : numbers) {
+            product = product.multiply(BigInteger.valueOf(num));
+        }
+
+        return product;
     }
 
     public int getMinimum() {
-        // TODO: Find the minimum.
-        return 0;
+
+        int[] sortedNumbers = getSortedNumbers();
+
+        return sortedNumbers[0];
     }
 
     public int getMaximum() {
-        // TODO: Find the maximum.
-        return 0;
+
+        int[] sortedNumbers = getSortedNumbers();
+
+        return sortedNumbers[sortedNumbers.length - 1];
     }
 }
